@@ -3,6 +3,13 @@
 The project license covers the project authors' code and original test data. It
 does not replace the independent licenses and notices described below.
 
+## Optional Codex CLI build notices
+
+`build/codex-licenses/` retains the upstream Apache-2.0 license and notices,
+ripgrep MIT notice, and Microsoft VC runtime redistribution notice used by
+`scripts/prepare-codex.cjs`. The CLI and Microsoft binaries are not included in
+this repository. Obtain them separately and retain these notices in builds.
+
 ## lamejs 1.2.1 — independent LGPL library
 
 - Author: Alex Zhukov and the upstream LAME contributors.
