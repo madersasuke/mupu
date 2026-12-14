@@ -1,0 +1,166 @@
+{
+  "name": "mupu-score-desktop",
+  "productName": "幕谱",
+  "version": "1.8.42",
+  "private": true,
+  "description": "幕谱影视配乐工作台 Windows 桌面版",
+  "author": "幕谱",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "build:web": "npm --prefix web run build",
+    "build:api": "npm --prefix server run build",
+    "build:app": "npm run build:web && npm run build:api",
+    "start": "node scripts/start.cjs",
+    "test": "node --test desktop/*.test.cjs",
+    "pack": "npm run build:app && node scripts/pack.cjs",
+    "pack:dir": "npm run build:app && node scripts/pack.cjs dir",
+    "signing:check": "node scripts/signing-preflight.cjs",
+    "signing:verify": "node scripts/verify-signature.cjs",
+    "test:web": "node --experimental-strip-types --test web/lib/*.test.mjs web/tests/contact-sheet.test.mjs web/tests/music-region.test.mjs web/tests/video-revision-map.test.mjs web/tests/visual-style.test.mjs",
+    "test:web:visual": "node --experimental-strip-types --test web/tests/desktop-updates.test.mjs"
+  },
+  "devDependencies": {
+    "electron": "44.5.1",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "studio.mupu.score",
+    "productName": "幕谱",
+    "asar": true,
+    "npmRebuild": false,
+    "afterPack": "build/after-pack.cjs",
+    "afterSign": "build/after-sign.cjs",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "desktop/local-server.cjs",
+      "desktop/suno-runner.cjs",
+      "desktop/suno-skill.cjs",
+      "server/src/music-reference.cjs",
+      "skills/suno-cn-music/SKILL.md",
+      "skills/suno-cn-music/INSTALL.md",
+      "skills/suno-cn-music/references/api.md",
+      "skills/suno-cn-music/scripts/suno-client.mjs",
+      "skills/suno-cn-music/install.sh",
+      "desktop/yue-runner.cjs",
+      "desktop/yue-http-runner.cjs",
+      "desktop/company-music-runner.cjs",
+      "desktop/music-model-graphs.cjs",
+      "desktop/ace-revision-graph.cjs",
+      "desktop/ace-revision-audit.cjs",
+      "desktop/minimax-music-graph.cjs",
+      "desktop/minimax-completion.cjs",
+      "desktop/stable-audio-graph.cjs",
+      "desktop/stable-score-caption.cjs",
+      "desktop/ace-score-caption.cjs",
+      "desktop/scoring-performance.cjs",
+      "server/src/wav-duration.cjs",
+      "desktop/yue-auth.cjs",
+      "server/dist/api.cjs",
+      "build/mupu.ico",
+      "package.json",
+      "desktop/preload.cjs",
+      "desktop/company-profile.cjs",
+      "desktop/update-manager.cjs",
+      "desktop/runtime-paths.cjs",
+      "desktop/suno-browser-window.cjs",
+      "desktop/persistent-origin.cjs",
+      "desktop/company-connection.cjs",
+      "desktop/codex-account.cjs",
+      "shared/media-limits.json",
+      "shared/sound-effects.json",
+      "shared/media-limits.cjs",
+      "desktop/music-duration.cjs"
+    ],
+    "extraResources": [
+      {
+        "from": "web/dist",
+        "to": "web"
+      },
+      {
+        "from": "desktop/suno-browser.py",
+        "to": "suno-browser.py"
+      },
+      {
+        "from": "desktop/suno-browser-arrange.py",
+        "to": "suno-browser-arrange.py"
+      },
+      {
+        "from": "desktop/yue-worker.py",
+        "to": "yue-worker.py"
+      },
+      {
+        "from": "desktop/yue-launch.ps1",
+        "to": "yue-launch.ps1"
+      },
+      {
+        "from": "desktop/yue-audit-node.py",
+        "to": "yue-audit-node.py"
+      },
+      {
+        "from": "build/runtime",
+        "to": "runtime",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**",
+          "!**/*.pyc"
+        ]
+      },
+      {
+        "from": "build/update-config.json",
+        "to": "update-config.json"
+      },
+      {
+        "to": "codex",
+        "filter": [
+          "bin/*",
+          "codex-resources/**/*",
+          "codex-path/*",
+          "codex-package.json",
+          "manifest.json",
+          "licenses/*"
+        ],
+        "from": "build/codex-runtime"
+      },
+      {
+        "from": "desktop/sheetsage-cover-node.py",
+        "to": "sheetsage-cover-node.py"
+      }
+    ],
+    "win": {
+      "icon": "build/mupu.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "幕谱",
+      "runAfterFinish": true,
+      "include": "build/installer.nsh",
+      "artifactName": "Mupu-Setup-${version}-x64.exe"
+    },
+    "portable": {
+      "artifactName": "Mupu-Portable-${version}-x64.exe"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "6.8.9",
+    "semver": "7.8.5"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/madersasuke/mupu#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/madersasuke/mupu.git"
+  }
+}
