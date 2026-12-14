@@ -18,7 +18,7 @@ async function until(predicate) {
 }
 
 async function setup(t, descriptors = [], overrides = {}) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'mupu-codex-account-'));
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'mupu-codex-account-')));
   const cliPath = path.join(root, 'codex.exe');
   const codexHome = path.join(root, 'userdata', 'codex-account');
   await fs.writeFile(cliPath, 'mock binary file; never executable in these tests');
