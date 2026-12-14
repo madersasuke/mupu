@@ -1,0 +1,36 @@
+{
+  "layers": [
+    {"id":"environment","label":"环境","description":"建立空间与距离"},
+    {"id":"action","label":"动作与物体","description":"动作、碰撞与材质"},
+    {"id":"human","label":"人物","description":"呼吸、脚步与群体反应"},
+    {"id":"atmosphere","label":"氛围","description":"情绪底层与空间张力"},
+    {"id":"rhythm","label":"转场与节奏","description":"推进、重音与留白"}
+  ],
+  "events": [
+    {"id":"wind","layer":"environment","label":"风声","tags":["wind","风声","大风","呼啸"]},
+    {"id":"rain","layer":"environment","label":"雨与雷","tags":["rain","thunder","雨","雷"]},
+    {"id":"nature","layer":"environment","label":"自然环境","tags":["forest","bird","insect","nature","森林","鸟","虫鸣"]},
+    {"id":"water","layer":"environment","label":"水与海浪","tags":["water","ocean","wave","river","水","海浪","河流"]},
+    {"id":"city","layer":"environment","label":"城市与街道","tags":["city","street","traffic","城市","街道","车流"]},
+    {"id":"room","layer":"environment","label":"室内空间","tags":["room","roomtone","hall","室内","房间","大厅"]},
+    {"id":"footstep","layer":"human","label":"脚步","tags":["footstep","footsteps","steps","walking","running","脚步","走路","跑步"]},
+    {"id":"breath","layer":"human","label":"呼吸","tags":["breath","panting","呼吸","喘息"]},
+    {"id":"crowd","layer":"human","label":"群体反应","tags":["crowd","cheer","applause","人群","欢呼","掌声"]},
+    {"id":"horse","layer":"action","label":"马与骑行","tags":["horse","hooves","gallop","马蹄","马叫","骑马"]},
+    {"id":"sword","layer":"action","label":"刀剑与兵器","tags":["sword","blade","spear","刀","剑","兵器"]},
+    {"id":"metal","layer":"action","label":"金属碰撞","tags":["metal","clang","armor","shield","金属","盔甲","盾"]},
+    {"id":"impact","layer":"action","label":"撞击","tags":["impact","hit","punch","crash","撞击","打击","拳","碰撞"]},
+    {"id":"cloth","layer":"action","label":"衣物与布料","tags":["cloth","fabric","leather","衣物","布料","皮革"]},
+    {"id":"wood","layer":"action","label":"木质与门","tags":["wood","door","木","门","木头"]},
+    {"id":"stone","layer":"action","label":"石块与碎裂","tags":["stone","rock","debris","break","石","碎裂","碎石"]},
+    {"id":"fire","layer":"action","label":"火焰","tags":["fire","flame","burn","火焰","燃烧"]},
+    {"id":"explosion","layer":"action","label":"爆炸","tags":["explosion","blast","爆炸","爆破"]},
+    {"id":"machine","layer":"action","label":"机械","tags":["machine","engine","motor","机械","引擎","发动机"]},
+    {"id":"electric","layer":"action","label":"电流与能量","tags":["electric","energy","laser","电流","能量","激光"]},
+    {"id":"drone","layer":"atmosphere","label":"低鸣与张力","tags":["drone","tension","低鸣","低频","悬疑","恐怖","气氛"]},
+    {"id":"texture","layer":"atmosphere","label":"氛围质感","tags":["ambience","ambient","texture","氛围","片刻","空间"]},
+    {"id":"riser","layer":"rhythm","label":"上升与推进","tags":["riser","rise","build","上升","起势","推升"]},
+    {"id":"whoosh","layer":"rhythm","label":"掠过与转场","tags":["whoosh","swoosh","whip","transition","转场","划过","掠过","挥动"]},
+    {"id":"subhit","layer":"rhythm","label":"低频重音","tags":["boom","sub","cinematic hit","重音","低频冲击","冲击"]}
+  ]
+}

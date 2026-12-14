@@ -1,0 +1,14 @@
+{
+  "maxVideoSeconds": null,
+  "maxVideoBytes": 536870912,
+  "maxPlanBytes": 262144,
+  "maxMotionPoints": 3000,
+  "maxPreviewSeconds": 900,
+  "previewSecondsByProvider": { "suno": 480, "yue2": 900, "ace-step15xl": 600 },
+  "maxReferenceBytes": 167772160,
+  "maxGeneratedAudioBytes": 268435456,
+  "aceNativeSeconds": 600,
+  "yueNativeSeconds": 900,
+  "stableNativeSeconds": 285,
+  "minimaxNativeSeconds": 300
+}
