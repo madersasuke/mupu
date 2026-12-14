@@ -5,7 +5,7 @@
   "description": "Optional local Gemini and ElevenLabs API bridge for MUPU Desktop",
   "scripts": {
     "build": "node build.cjs",
-    "test": "node --require ../scripts/test-env.cjs --test tests/*.test.cjs",
+    "test": "node --require ../scripts/test-env.cjs --test --test-concurrency=1 tests/*.test.cjs",
     "pretest": "npm run build"
   },
   "devDependencies": {
