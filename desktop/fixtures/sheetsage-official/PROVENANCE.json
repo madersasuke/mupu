@@ -1,0 +1,76 @@
+{
+  "retrieved_utc": "2026-10-21T02:16:06.4002883Z",
+  "files": [
+    {
+      "source_url": "https://raw.githubusercontent.com/multimodal-art-projection/YuE/1647252d68b70cbead046ffd3f7caf036dde47ee/skills/yue2-music/instrumental/scripts/instrumentalize.py",
+      "bytes": 5980,
+      "sha256": "a769111656f418cf4298841dc4a7f6be1a50bfae1e66b1bccfaca3eacf948681",
+      "filename": "instrumentalize.py"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/multimodal-art-projection/YuE/1647252d68b70cbead046ffd3f7caf036dde47ee/skills/yue2-music/instrumental/scripts/abc_tools.py",
+      "bytes": 15734,
+      "sha256": "ea04b922dacebec7ad257a2f8d83bdb5dfecb7a23110c1a3121c5c41c313930e",
+      "filename": "abc_tools.py"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/multimodal-art-projection/YuE/1647252d68b70cbead046ffd3f7caf036dde47ee/skills/yue2-music/instrumental/scripts/compile_score.py",
+      "bytes": 10540,
+      "sha256": "c4eec7f68e3f09b93b45d568a8af640b3f10bb47d31ef6d3b6ce4ae23ac1dea3",
+      "filename": "compile_score.py"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/multimodal-art-projection/YuE/1647252d68b70cbead046ffd3f7caf036dde47ee/skills/yue2-music/instrumental/scripts/common.py",
+      "bytes": 951,
+      "sha256": "2929619bd37a176c87c37fdcde9864613d4d5172ca2d89d724aa450a4d7053be",
+      "filename": "common.py"
+    },
+    {
+      "source_url": "https://raw.githubusercontent.com/multimodal-art-projection/YuE/1647252d68b70cbead046ffd3f7caf036dde47ee/skills/yue2-music/instrumental/LICENSE",
+      "bytes": 1080,
+      "sha256": "689d887cb61b76599b8bded2066dbd4cd728d5345533925585ee1270ae7315d1",
+      "filename": "LICENSE"
+    }
+  ],
+  "repository": "https://github.com/multimodal-art-projection/YuE",
+  "revision": "1647252d68b70cbead046ffd3f7caf036dde47ee",
+  "license": "MIT (see LICENSE)",
+  "scope": "Official instrumental score conversion helpers only; Python standard library; no model runtime installed",
+  "packaging_patches": {
+    "abc_tools.py": {
+      "changes": [],
+      "packaged_sha256": "ea04b922dacebec7ad257a2f8d83bdb5dfecb7a23110c1a3121c5c41c313930e"
+    },
+    "common.py": {
+      "changes": [],
+      "packaged_sha256": "2929619bd37a176c87c37fdcde9864613d4d5172ca2d89d724aa450a4d7053be"
+    },
+    "compile_score.py": {
+      "changes": [
+        "relative import: abc_tools",
+        "relative import: common"
+      ],
+      "packaged_sha256": "135ab648827f98215b7f80c836938ed43d8410e2d84f168976ad46a414d4d33d"
+    },
+    "instrumentalize.py": {
+      "changes": [
+        "relative import: abc_tools",
+        "relative import: common",
+        "relative import: compile_score"
+      ],
+      "packaged_sha256": "a644f924841641279f853a2cca4759df687f3261c497ee2feab59e2b7f58bd8d"
+    }
+  },
+  "project_synthetic_fixtures": {
+    "picture-source.abc": {
+      "origin": "Original short score authored for this project test suite; no recording was transcribed.",
+      "license": "Project license; not part of the vendored helper license scope.",
+      "sha256": "3a940d463beb896dc630b78ea76df10a46a805961ce86219a6de91bfcc05e8ca"
+    },
+    "transcribed-reference.abc": {
+      "origin": "Original short score authored for this project test suite; no recording was transcribed.",
+      "license": "Project license; not part of the vendored helper license scope.",
+      "sha256": "bf97388a27cb49e40eb35c47bc10308535c899de5ce6b06be4e5b8f87f83ddb6"
+    }
+  }
+}
