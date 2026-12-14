@@ -1,0 +1,22 @@
+.bgm-versions { margin: 0 22px 22px; padding-top: 18px; border-top: 1px solid #35402d; }
+.bgm-versions-heading { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.bgm-versions-heading strong { font-size: 14px; }
+.bgm-versions-heading strong span { margin-left: 6px; color: #bfe882; }
+.bgm-versions-heading small { color: #98a68a; font-size: 12px; }
+.bgm-version-list { display: grid; gap: 8px; max-height: 280px; overflow-y: auto; }
+.bgm-version { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 10px 4px 0; border: 1px solid #35402d; border-radius: 10px; color: #cbd4bd; background: #171e15; }
+.bgm-version-choose { display:flex; align-items:center; gap:12px; flex:1; min-width:0; padding:10px 12px; border:0; border-radius:8px; color:inherit; background:transparent; text-align:left; cursor:pointer; }
+.bgm-version.selected { border-color: #98b66b; background: #2a3821; }
+.bgm-version:hover:not(:disabled) { border-color: #bfe882; }
+.bgm-version button:focus-visible,.music-delete:focus-visible { outline: 2px solid #c4e988; outline-offset: 2px; }
+.bgm-version button:disabled,.music-delete:disabled { cursor: wait; opacity: .65; }
+.bgm-version-choose > span { flex: 1; min-width: 0; }
+.bgm-version strong { display: block; font-size: 13px; overflow-wrap: anywhere; }
+.bgm-version small { display: block; margin-top: 5px; color: #9ba98b; font-size: 11px; }
+.bgm-version b { display: flex; align-items: center; gap: 4px; white-space: nowrap; color: #c4e988; font-size: 12px; }
+.generation-method { display:inline-flex; width:fit-content; align-items:center; margin-top:6px; padding:3px 7px; border:1px solid #536543; border-radius:5px; color:#c5d8ac; font-size:11px; line-height:1.4; }
+.music-delete { display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:8px; border:1px solid #755449; border-radius:7px; color:#e0b7a8; background:transparent; cursor:pointer; white-space:nowrap; font-size:12px; }
+.music-delete:hover:not(:disabled) { color:#ffd4c4; background:#4b2e27; border-color:#ae7661; }
+.music-delete-undo { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:0 0 16px; padding:12px 16px; border:1px solid #52643d; border-radius:10px; color:#c5d8ac; background:#202a19; font-size:13px; }
+.music-delete-undo button { margin-left:auto; }
+@media(max-width:650px) { .bgm-version-choose { flex-wrap:wrap; gap:8px; } .bgm-version-choose > span { flex-basis:70%; } .bgm-version b { margin-left:25px; } }
