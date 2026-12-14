@@ -9,9 +9,9 @@ type Props = {
   onOpen: (project: ProjectData) => void;
   onDelete: (id: string) => Promise<void>;
   onRename: (id: string, name: string) => void;
-  onDemo: () => void; onImport: () => void;
+  onDemo: () => void; onImport: () => void; demoAvailable?: boolean;
 };
-export default function ProjectLibrary({ projects, busy, currentId, blockedReason, onOpen, onDelete, onRename, onDemo, onImport }: Props) {
+export default function ProjectLibrary({ projects, busy, currentId, blockedReason, onOpen, onDelete, onRename, onDemo, onImport, demoAvailable = false }: Props) {
   const [query, setQuery] = useState(''), [deleting, setDeleting] = useState(''), [renaming, setRenaming] = useState('');
   const [name, setName] = useState(''), [error, setError] = useState(''), [pending, setPending] = useState(false);
   const disabled = busy || pending;
@@ -28,6 +28,6 @@ export default function ProjectLibrary({ projects, busy, currentId, blockedReaso
       {deleting === p.id && <div className="project-delete-confirm" role="alertdialog" aria-label={`删除项目 ${p.name}`}><strong>删除「{p.name}」？</strong><p>删除本机保存的工程、视频副本及音轨版本。磁盘上的原文件和已下载文件不受影响。此操作无法撤销。</p><div><button className="button secondary" disabled={pending} onClick={() => setDeleting('')}>保留项目</button><button className="button danger" disabled={disabled} onClick={() => void remove(p.id)}><Trash2 size={14}/>{pending ? '正在删除…' : '确认删除'}</button></div></div>}
     </div>)}</div>
     {!filtered.length && <p className="project-empty">{query ? '没有找到匹配的项目，试试其他关键词。' : '还没有保存的项目，上传视频后会自动保存。'}</p>}
-    <details className="library-demo"><summary>体验演示项目</summary><button className="saved-project sample" disabled={disabled} onClick={onDemo}><div className="project-thumbnail"><img src="/demo-poster.jpg" alt="原创演示样片"/></div><div><strong>星野之间</strong><small>内置示例 · 24 秒 · 点击后载入</small></div><ArrowRight size={15}/></button></details>
+    {demoAvailable && <details className="library-demo"><summary>体验演示项目</summary><button className="saved-project sample" disabled={disabled} onClick={onDemo}><div className="project-thumbnail"><img src="/demo-poster.jpg" alt="原创演示样片"/></div><div><strong>星野之间</strong><small>内置示例 · 24 秒 · 点击后载入</small></div><ArrowRight size={15}/></button></details>}
   </div>;
 }
