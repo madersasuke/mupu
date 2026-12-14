@@ -1,0 +1,46 @@
+{
+  "input": {
+    "id": "11111111-2222-4333-8444-555555555555",
+    "provider": "minimax-music3",
+    "seed": 424242,
+    "videoDuration": 11.25
+  },
+  "bundle": {
+    "workflow": {
+      "4": {
+        "class_type": "MupuMiniMaxMusic3PictureEncode",
+        "inputs": {
+          "clip": [
+            "1",
+            0
+          ],
+          "caption": "Synthetic test fixture: restrained piano, a short lift, and a complete instrumental cadence. No source video or customer material.",
+          "lyrics": "[Instrumental]",
+          "seed": 424242,
+          "min_duration": 10,
+          "max_duration": 12.4,
+          "cfg_scale": 1.7,
+          "top_k": 50,
+          "job_id": "11111111-2222-4333-8444-555555555555"
+        }
+      }
+    }
+  },
+  "item": {
+    "status": {
+      "status_str": "error",
+      "completed": false,
+      "messages": [
+        [
+          "execution_error",
+          {
+            "node_id": "4",
+            "node_type": "MupuMiniMaxMusic3PictureEncode",
+            "exception_type": "RuntimeError",
+            "exception_message": "MINIMAX_DURATION_LIMIT_WITHOUT_EOS {\"type\":\"mupu-minimax-picture-control\",\"version\":1,\"jobId\":\"11111111-2222-4333-8444-555555555555\",\"seed\":424242,\"captionSHA\":\"5618e175419adf6a7ee3c1e3cd8dec6700340629d484ba6565e858925f74532c\",\"lyricsSHA\":\"1c725e33d0685dbe8c75c34caf579daa58f1a427fb896ab6d8349baf5f5625c5\",\"nativeGenerateSHA\":\"cd85e79620c60e6d7f7b81a6487614de2c48f44a3f9a02980fc1e11ec5b2ac1c\",\"minFrames\":250,\"maxFrames\":310,\"actualFrames\":310,\"stopReason\":\"limit\",\"seconds\":12.4}"
+          }
+        ]
+      ]
+    }
+  }
+}
