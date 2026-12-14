@@ -1,0 +1,16 @@
+Microsoft Visual C++ Runtime 14.51.36247.0 (Windows x64)
+Copyright Microsoft Corporation. All rights reserved.
+
+vcruntime140.dll and vcruntime140_1.dll are Microsoft runtime components,
+distributed alongside the executable that requires them. They retain their
+original Microsoft signatures and are not covered by the Codex Apache license.
+The build copies the verified Microsoft-signed x64 redistributable files from
+the maintainer's installed Visual C++ Runtime or an explicitly configured
+redistributable directory. SHA-256 values are pinned in scripts/prepare-codex.cjs.
+
+Microsoft deployment guidance and applicable redistribution terms:
+https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files
+https://learn.microsoft.com/en-us/cpp/windows/determining-which-dlls-to-redistribute
+https://visualstudio.microsoft.com/license-terms/
+
+Application-local runtime security updates must be delivered with Mupu updates.
