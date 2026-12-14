@@ -50,9 +50,9 @@ async function terminal(root, id) {
   assert.fail('job did not become terminal');
 }
 async function setup(t, runner) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'mupu-company-api-'));
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'mupu-company-api-')));
   t.after(async () => {
-    assert.equal(path.dirname(root), path.resolve(os.tmpdir()));
+    assert.equal(path.dirname(root), await fs.realpath(os.tmpdir()));
     assert.ok(path.basename(root).startsWith('mupu-company-api-'));
     await fs.rm(root, { recursive: true, force: true });
   });

@@ -9,7 +9,7 @@ const modulePath = require.resolve('../src/suno-jobs.cjs');
 const origin = 'http://127.0.0.1:19841';
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function setup(t) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'mupu-job-save-retry-'));
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'mupu-job-save-retry-')));
   delete require.cache[modulePath];
   const api = require(modulePath);
   let calls = 0;
@@ -22,7 +22,7 @@ async function setup(t) {
   const original = { rename: fs.rename, writeFile: fs.writeFile, unlink: fs.unlink };
   t.after(async () => {
     Object.assign(fs, original);
-    assert.equal(path.dirname(root), path.resolve(os.tmpdir()));
+    assert.equal(path.dirname(root), await fs.realpath(os.tmpdir()));
     assert.ok(path.basename(root).startsWith('mupu-job-save-retry-'));
     await fs.rm(root, { recursive: true, force: true });
   });
@@ -46,7 +46,7 @@ async function setup(t) {
 }
 
 function injectRenameFailure(fixture, { code, status = 'completed', failures = 3 }) {
-  const attempts = [], writes = [], deletedTargets = [];
+  const attempts = [], writes = [], deletedTargets = [], renameTargets = [];
   const target = file => typeof file === 'string' && file.startsWith(fixture.root + path.sep) && path.basename(file) === 'job.json';
   fs.writeFile = async function(file, bytes, ...args) {
     if (typeof file === 'string' && file.startsWith(fixture.root + path.sep) && /^\.job-.*\.tmp$/.test(path.basename(file))) {
@@ -57,6 +57,7 @@ function injectRenameFailure(fixture, { code, status = 'completed', failures = 3
   };
   fs.unlink = async function(file, ...args) { if (target(file)) deletedTargets.push(file); return fixture.original.unlink.call(this, file, ...args); };
   fs.rename = async function(from, to, ...args) {
+    if (typeof to === 'string' && path.basename(to) === 'job.json') renameTargets.push(to);
     if (target(to)) {
       const bytes = await fs.readFile(from), next = JSON.parse(bytes);
       if (next.status === status) {
@@ -67,7 +68,7 @@ function injectRenameFailure(fixture, { code, status = 'completed', failures = 3
     }
     return fixture.original.rename.call(this, from, to, ...args);
   };
-  return { attempts, writes, deletedTargets };
+  return { attempts, writes, deletedTargets, renameTargets };
 }
 
 test('transient record replacement retries the same snapshot and never resubmits a model', async t => {
@@ -76,9 +77,9 @@ test('transient record replacement retries the same snapshot and never resubmits
     const response = await fixture.post(requestId);
     assert.equal(response.status, 202, JSON.stringify(response.body));
     const job = await fixture.terminal(response.body.id);
-    assert.equal(job.status, 'completed', JSON.stringify(job));
+    assert.equal(job.status, 'completed', JSON.stringify({ job, fixtureRoot: fixture.root, canonicalRoot: await fs.realpath(fixture.root), renameTargets: probe.renameTargets }));
     assert.equal(fixture.calls(), 1);
-    assert.equal(probe.attempts.length, 4);
+    assert.equal(probe.attempts.length, 4, JSON.stringify({ fixtureRoot: fixture.root, canonicalRoot: await fs.realpath(fixture.root), renameTargets: probe.renameTargets }));
     assert.equal(probe.writes.length, 1, 'the serialized snapshot is written once, not rebuilt on retries');
     assert.equal(new Set(probe.attempts.map(item => item.from)).size, 1);
     for (const attempt of probe.attempts) {
@@ -100,7 +101,7 @@ test('sustained replacement refusal stays unknown after one submitted model run 
   const job = await fixture.terminal(response.body.id);
   assert.equal(job.status, 'unknown', JSON.stringify(job));
   assert.equal(fixture.calls(), 1);
-  assert.equal(probe.attempts.length, 4, 'sustained failures cannot retry forever');
+  assert.equal(probe.attempts.length, 4, 'sustained failures cannot retry forever: ' + JSON.stringify({ fixtureRoot: fixture.root, canonicalRoot: await fs.realpath(fixture.root), renameTargets: probe.renameTargets }));
   assert.equal(new Set(probe.attempts.map(item => item.from)).size, 1);
   assert.equal(probe.writes.length, 1);
   assert.ok(probe.attempts.every(item => JSON.parse(item.previous).status === 'running'));
@@ -113,9 +114,9 @@ test('sustained replacement refusal stays unknown after one submitted model run 
 test('nontransient persistence failures fail immediately and never enqueue generation', async t => {
   const fixture = await setup(t), probe = injectRenameFailure(fixture, { code: 'EIO', status: 'queued', failures: Infinity });
   const response = await fixture.post(randomUUID());
-  assert.equal(response.status, 500);
+  assert.equal(response.status, 500, JSON.stringify({ fixtureRoot: fixture.root, canonicalRoot: await fs.realpath(fixture.root), renameTargets: probe.renameTargets }));
   assert.equal(response.body.code, 'INTERNAL_ERROR');
-  assert.equal(probe.attempts.length, 1);
+  assert.equal(probe.attempts.length, 1, JSON.stringify({ fixtureRoot: fixture.root, canonicalRoot: await fs.realpath(fixture.root), renameTargets: probe.renameTargets }));
   assert.equal(probe.writes.length, 1);
   assert.equal(fixture.calls(), 0);
   assert.deepEqual(probe.deletedTargets, []);

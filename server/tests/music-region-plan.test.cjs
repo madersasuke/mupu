@@ -166,7 +166,7 @@ test('POST serializes a running planner', async () => {
 });
 
 async function fixture(t) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'mupu-region-test-'));
+  const root = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'mupu-region-test-')));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const home = path.join(root, 'own-account'), cli = path.join(root, 'codex.exe');
   await fs.mkdir(home);

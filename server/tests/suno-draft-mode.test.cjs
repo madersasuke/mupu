@@ -14,7 +14,7 @@ const { makePcm16Wav } = require('./fixtures/wav.cjs');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 
 test('complete draft is exclusive, duration and SHA verified, and duplicate submissions share one job', async () => {
-  const dataRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'mupu-suno-draft-'));
+  const dataRoot = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'mupu-suno-draft-')));
   let origin;
   let runs = 0;
   let captured;
@@ -127,8 +127,8 @@ test('complete draft is exclusive, duration and SHA verified, and duplicate subm
   } finally {
     release();
     await new Promise(resolve => server.close(resolve));
-    const resolved = path.resolve(dataRoot);
-    if (path.dirname(resolved) === path.resolve(os.tmpdir()) && path.basename(resolved).startsWith('mupu-suno-draft-')) {
+    const resolved = await fs.realpath(dataRoot);
+    if (path.dirname(resolved) === await fs.realpath(os.tmpdir()) && path.basename(resolved).startsWith('mupu-suno-draft-')) {
       await fs.rm(resolved, { recursive: true, force: true });
     }
   }
