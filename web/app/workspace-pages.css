@@ -1,0 +1,76 @@
+/* Shared project/media stay mounted; each route exposes only its own tools. */
+.studio-workspace [hidden] { display:none!important; }
+.workspace-navigation { display:grid; gap:5px; }
+.workspace-navigation .workspace-nav-label { flex:1; text-align:left; }
+.workspace-scoring-group { display:grid; gap:3px; }
+.workspace-scoring-paths { display:grid; gap:3px; margin:0 0 9px 14px; padding-left:8px; border-left:1px solid #35452a; }
+.workspace-scoring-paths .side-link { font-size:11px; padding:9px 7px; gap:7px; }
+.workspace-creation-path { display:grid; gap:3px; min-width:0; }
+.workspace-scoring-paths .workspace-region-link { margin-left:14px; width:calc(100% - 14px); font-size:10px; border-left:1px solid #4c5e3b; border-radius:0 6px 6px 0; }
+.workspace-nav-section { display:grid; gap:4px; margin-top:8px; padding-top:10px; border-top:1px solid #2e3b25; }
+.workspace-nav-section-label { padding:4px 10px; color:#889a74; font-size:10px; letter-spacing:1px; }
+.workspace-mode-link { font-weight:600; }
+.workspace-navigation button:disabled { opacity:.55; cursor:wait; }
+.scoring-path-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:12px 0; }
+.scoring-path-card { display:flex; align-items:center; gap:12px; padding:16px; border:1px solid #3b4932; border-radius:10px; background:#171f13; color:#b9c7a8; text-align:left; cursor:pointer; }
+.scoring-path-card.selected { border-color:#a9cb72; background:#2a3620; color:#d8edb6; }
+.scoring-path-card > span { flex:1; min-width:0; }
+.scoring-path-card strong { display:block; font-size:13px; }
+.scoring-path-card small { display:block; font-size:11px; color:#98ab86; margin-top:5px; line-height:1.6; }
+.scoring-path-card:disabled { opacity:.55; cursor:wait; }
+.scoring-path-card:focus-visible { outline:2px solid #c4e988; outline-offset:2px; }
+.studio-workspace .sidebar { overflow-y:auto; }
+.workspace-mobile-nav { display:none; }
+.workspace-recovery { display:flex; align-items:center; gap:14px; margin:16px 0; padding:16px 18px; border:1px solid #555138; border-radius:10px; background:#242419; color:#e0d5a1; }
+.workspace-recovery > div { flex:1; min-width:0; }
+.workspace-recovery p { margin:4px 0 0; font-size:12px; color:#adb59d; line-height:1.7; }
+.workspace-recovery .button { flex-shrink:0; }
+.workspace-tool-page { min-width:0; }
+.workspace-tool-page > .music-region-editor { margin:0; }
+.workspace-tool-page > .music-region-controls { margin:16px 0; }
+.workspace-version-panel { padding:22px; }
+.workspace-version-panel .bgm-versions { margin:0; padding:0; border:0; }
+.workspace-version-panel .bgm-version-list { max-height:none; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.workspace-page-empty { padding:32px; text-align:center; }
+.workspace-page-empty > svg { color:var(--lime); }
+.workspace-page-empty h2 { font-size:18px; margin:16px 0 8px; }
+.workspace-page-empty p { color:var(--muted); font-size:13px; line-height:1.8; margin:0 0 20px; }
+.workspace-page-empty .button { margin:4px; }
+.workspace-adapt-options { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin-bottom:20px; }
+.workspace-adapt-option { padding:22px; }
+.workspace-adapt-option > svg { color:var(--lime); }
+.workspace-adapt-option h2 { font-size:16px; margin:14px 0 8px; }
+.workspace-adapt-option p { color:var(--muted); font-size:12px; line-height:1.8; min-height:44px; }
+.workspace-adapt-option small { display:block; color:var(--muted); font-size:11px; margin-top:10px; }
+.workspace-section-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:0 18px 18px; }
+.workspace-section-actions .button { color:var(--lime); }
+.studio-workspace .main-content:not([data-workspace-page="score"]) .editor-grid { grid-template-columns:minmax(0,1fr); }
+.studio-workspace .main-content:not([data-workspace-page="score"]) .picture-column { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
+.studio-workspace .main-content:not([data-workspace-page="score"]) .picture-column > :not(.video-panel):not(.sound-panel) { grid-column:1/-1; }
+.studio-workspace .main-content:not([data-workspace-page="score"]) .video-panel { width:100%; }
+.studio-workspace .main-content:not([data-workspace-page="score"]) .video-stage { aspect-ratio:auto; height:clamp(150px,16vw,220px); }
+.studio-workspace .main-content:not([data-workspace-page="score"]) .sound-content { display:grid; padding:18px; }
+.studio-workspace .main-content:not([data-workspace-page="score"]) .final-audition-bar { flex-wrap:wrap; }
+.studio-workspace .main-content:not([data-workspace-page="score"]) .video-revision-panel { margin:0; }
+@media(max-width:1050px) { .workspace-navigation .workspace-nav-label { display:none; } }
+@media(max-width:850px) {
+  .studio-workspace .main-content:not([data-workspace-page="score"]) .picture-column { grid-template-columns:minmax(0,1fr); }
+  .workspace-version-panel .bgm-version-list { grid-template-columns:minmax(0,1fr); }
+  .workspace-adapt-options { grid-template-columns:minmax(0,1fr); }
+  .workspace-adapt-option p { min-height:0; }
+}
+@media(max-width:590px) {
+  .workspace-mobile-nav { display:block; margin-bottom:18px; }
+  .workspace-mobile-nav .workspace-navigation { display:flex; flex-wrap:wrap; gap:5px; }
+  .workspace-mobile-nav .workspace-scoring-group { flex:1 1 40%; }
+  .workspace-mobile-nav .workspace-nav-section { flex:1 1 40%; }
+  .workspace-mobile-nav .workspace-scoring-paths { margin:0 0 7px; padding:0; border:0; }
+  .workspace-mobile-nav .workspace-scoring-paths .side-link { flex-direction:row; justify-content:flex-start; font-size:10px; padding:8px; }
+  .workspace-mobile-nav .workspace-navigation > .side-link { flex:1; }
+  .scoring-path-cards { grid-template-columns:minmax(0,1fr); }
+  .workspace-mobile-nav .side-link { flex-direction:column; justify-content:center; gap:6px; padding:12px 3px; font-size:11px; }
+  .workspace-mobile-nav .workspace-nav-label { display:block; text-align:center; }
+  .workspace-mobile-nav .counter,.workspace-mobile-nav .side-link > svg:last-child:not(:first-child) { display:none; }
+  .workspace-version-panel,.workspace-page-empty { padding:16px; }
+  .studio-workspace .workspace-tool-page > .music-region-editor { margin:0; padding:16px; }
+}

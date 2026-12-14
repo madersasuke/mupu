@@ -1,0 +1,23 @@
+.music-reference { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border, #30382b); }
+.music-reference-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.music-reference-heading h3 { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--text, #e6eadf); font-size: 13px; font-weight: 600; }
+.music-reference > p, .music-reference-applied p { margin: 8px 0 12px; color: var(--muted, #929b86); font-size: 12px; line-height: 1.7; }
+.music-reference-inputs { display: flex; flex-wrap: wrap; gap: 8px; }
+.music-reference-inputs .button { gap: 6px; }
+.music-reference-link { display: block; margin-top: 12px; }
+.music-reference-link span { display: block; margin-bottom: 6px; color: var(--muted, #929b86); font-size: 11px; }
+.music-reference-link input { width: 100%; box-sizing: border-box; padding: 10px 11px; border: 1px solid var(--border, #30382b); border-radius: 7px; background: var(--surface, #141a12); color: var(--text, #e6eadf); font: inherit; font-size: 12px; }
+.music-reference-link input:focus { outline: 2px solid var(--accent, #b8d77b); outline-offset: 2px; }
+.music-reference-status { display: flex; align-items: center; gap: 7px; margin-top: 12px; color: var(--muted, #929b86); font-size: 12px; }
+.music-reference-status button, .music-reference-remove { padding: 3px; border: 0; color: var(--muted, #929b86); background: transparent; font: inherit; font-size: 11px; cursor: pointer; }
+.music-reference-status button { margin-left: auto; text-decoration: underline; }
+.music-reference-remove { display: flex; align-items: center; gap: 3px; }
+.music-reference-remove:hover, .music-reference-status button:hover { color: var(--text, #e6eadf); }
+.music-reference button:disabled { cursor: default; opacity: .5; }
+.music-reference .music-reference-error { margin-bottom: 0; color: #e5ad95; }
+.music-reference-applied { margin-top: 12px; padding: 12px; border-radius: 8px; background: #b8d77b0b; border: 1px solid #b8d77b24; overflow-wrap: anywhere; }
+.music-reference-applied strong { display: block; color: var(--text, #e6eadf); font-size: 12px; font-weight: 500; }
+.music-reference-applied-label { display: block; margin-top: 5px; color: var(--accent, #b8d77b); font-size: 10px; }
+.music-reference-applied p { margin-bottom: 0; }
+.music-reference-applied audio { width: 100%; height: 34px; margin-top: 12px; }
+.music-reference > small { display: block; margin-top: 10px; color: var(--muted, #929b86); font-size: 10px; line-height: 1.6; }
